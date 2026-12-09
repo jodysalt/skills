@@ -24,7 +24,7 @@ Not: the vision's competitive landscape, or a feature comparison.
 
 ## course
 
-A folder under `docs/courses/{slug}/` teaching one subject so the people building and marketing a product choose better informed: an overview page naming its outcomes and lessons, plus one page per lesson, in the shared layout `docs/courses/course.css` and `course.js` give every course. `add-course` scaffolds it, `refine-course` researches and writes it.
+A folder under `docs/courses/{slug}/` teaching one subject to whoever needs to learn it, such as how a technology works or a new developer's way around the repo: an overview page naming its outcomes and lessons, plus one page per lesson, in the shared layout `docs/courses/course.css` and `course.js` give every course. `add-course` scaffolds it, `refine-course` researches and writes it.
 Not: a tutorial, a hands-on walkthrough of one task; not a design, or the product's own documentation.
 
 ## deploy

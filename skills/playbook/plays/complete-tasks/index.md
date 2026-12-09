@@ -6,7 +6,7 @@ Delegate each pending entry in one ticket's `tasks.md` to a fresh worker until n
 
 The arguments passed to the play.
 
-A slug, a `docs/tickets/open/{slug}` directory, or any file inside it, reduced to the slug. If empty: the open ticket named by the current branch, else the only directory in `docs/tickets/open/`, else `ls docs/tickets/open/` and ask. Confirm the pick. Stop if the branch or the argument names a closed ticket. Resolve once, here; every worker receives the resolved path and never resolves for itself. If `docs/tickets/open/{slug}/tasks.md` doesn't exist, print "No `tasks.md` for {slug}; run `jodysalt:playbook add-tasks`." and stop.
+A slug, a `docs/tickets/open/{slug}` directory, or any file inside it, reduced to the slug. If empty: the open ticket named by the current branch, else the only directory in `docs/tickets/open/`, else `ls docs/tickets/open/` and ask. Confirm the pick. Stop if the branch or the argument names a closed ticket. Resolve once, here; every worker receives the resolved path and never resolves for itself. If `docs/tickets/open/{slug}/tasks.md` doesn't exist, print "No `tasks.md` for {slug}; run `/jodysalt:add-tasks`." and stop.
 
 ## Loop
 

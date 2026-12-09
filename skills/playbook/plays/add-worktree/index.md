@@ -8,7 +8,7 @@ If empty, run `ls docs/tickets/open/` and `git worktree list`, then ask with `As
 
 ## Steps
 
-1. Worktrees are only created from the main checkout. If `git rev-parse --show-toplevel` isn't the first path in `git worktree list`, the session is inside a worktree: stop, create nothing, and tell the user to run `jodysalt:playbook exit-worktree` first, because a relative `.claude/worktrees/<branch>` would nest inside the current worktree.
+1. Worktrees are only created from the main checkout. If `git rev-parse --show-toplevel` isn't the first path in `git worktree list`, the session is inside a worktree: stop, create nothing, and tell the user to run `/jodysalt:exit-worktree` first, because a relative `.claude/worktrees/<branch>` would nest inside the current worktree.
 2. If `.claude/worktrees/<branch>` already exists, say so and skip to step 4.
 3. If the branch exists: `git worktree add .claude/worktrees/<branch> <branch>`. Otherwise: `git worktree add .claude/worktrees/<branch> -b <branch>`, which forks from the main checkout's `HEAD`: whatever branch it has checked out, `main` or not, as-is. Note that branch from `git branch --show-current` (the short sha when detached) for the report.
 4. Confirm the path, the branch name and, for a new branch, what it forked from, and that the session still runs in the main checkout. Offer to invoke `jodysalt:playbook enter-worktree` with the branch to switch into it.

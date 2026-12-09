@@ -11,7 +11,7 @@ If given, one or more section names matched case-insensitively against the `## `
 ## Steps
 
 1. **Branch gate.** If the current branch does not match `planning-<YYYY-MM-DD>` followed by anything (a pre-upgrade `planning-2026-10-21` counts), offer to invoke `jodysalt:playbook start-planning-session <description>`, the description being `vision`; on yes pass it and ask nothing else. Continue on the current branch if the user declines. Skip if the gate already ran this conversation.
-2. **Explore before asking.** Read `README.md`, `package.json` or the equivalent manifest, everything under `docs/`, `git log --oneline -30` and `docs/tickets/open/*/index.md`; recommended answers come from these. Then read `docs/vision.md`. If it doesn't exist, stop and point at `jodysalt:playbook setup-skills`; this skill fills a vision in, it never creates one. Read `docs/glossary.md` when it exists, a missing or template-only file counting as an empty glossary, and use each defined term in its defined sense in the vision, never redefining one in passing; a term the glossary lacks is used as the input uses it.
+2. **Explore before asking.** Read `README.md`, `package.json` or the equivalent manifest, everything under `docs/`, `git log --oneline -30` and `docs/tickets/open/*/index.md`; recommended answers come from these. Then read `docs/vision.md`. If it doesn't exist, stop and point at `/jodysalt:setup-skills`; this skill fills a vision in, it never creates one. Read `docs/glossary.md` when it exists, a missing or template-only file counting as an empty glossary, and use each defined term in its defined sense in the vision, never redefining one in passing; a term the glossary lacks is used as the input uses it.
 3. **Report findings before editing anything:**
    - Sections missing, or still holding the one-line prompt the `docs/vision.md` template in `setup-skills` writes. *Target users*, *Core problems*, *Product principles* and *Non-goals* are reported missing by name; the `###` section is reported missing only when no `##` section in the file holds a `###` heading, whatever that section is called, `## Goals` being the scaffold's default, so a repo whose section is `## Outcomes` gets no finding for it. The prompts, quoted here so this check reads no other skill:
      - the opening thesis: "One paragraph on what this project is and the direction it is heading."
@@ -27,7 +27,7 @@ If given, one or more section names matched case-insensitively against the `## `
    - The README, manifests, docs and git log from step 2 count as explorable; a question they answer is never asked, and each recommended answer cites what it came from.
    - Only an answer the user agrees to lands. A run where the user declines every question leaves the file byte for byte unchanged.
    - Edit `docs/vision.md` as answers land, keeping the opening thesis paragraph, the `## ` headings in order (*Target users*, *Core problems*, *Product principles*, the `###` section, *Goals* by default, *Non-goals*) and one `### {Title}` per goal. When an answer renames a goal, rewrite the `delivers:` line in every open ticket's frontmatter that names it by the old title in the same edit and say so, since `add-ticket` writes the exact title; that needs no second question. Anything more in a ticket is surfaced, not changed.
-5. Stop. Leave the edit uncommitted for review and suggest `jodysalt:playbook commit` (a `docs:` commit).
+5. Stop. Leave the edit uncommitted for review and suggest `/jodysalt:commit` (a `docs:` commit).
 
 ## Rules
 

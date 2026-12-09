@@ -10,7 +10,7 @@ The plugin's name, `{plugin}`, normalized to kebab-case (`Acme Tools` becomes `a
 
 ## Steps
 
-1. **Guard.** The root is `git rev-parse --show-toplevel`, else the working directory. Stop before anything is written when `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` or `skills/playbook/` exists there, naming each one found and pointing at `jodysalt:playbook refine-skills-plugin`: one run under one name writes all three or none. Skills already under `skills/` or `.claude/skills/` do not stop the run; they are left where they are and named in the report.
+1. **Guard.** The root is `git rev-parse --show-toplevel`, else the working directory. Stop before anything is written when `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` or `skills/playbook/` exists there, naming each one found and pointing at `/jodysalt:refine-skills-plugin`: one run under one name writes all three or none. Skills already under `skills/` or `.claude/skills/` do not stop the run; they are left where they are and named in the report.
 2. **Branch gate.** If the current branch does not match `planning-<YYYY-MM-DD>` followed by anything and `docs/tickets/open/<branch>/` does not exist, offer to invoke `jodysalt:playbook start-planning-session add-skills-plugin`; on yes pass it and ask nothing else. Continue on the current branch if the user declines. Skip if the gate already ran this conversation. Either way, the root is `git rev-parse --show-toplevel` from here on.
 3. **Manifests.** Write the two files below. They are valid as written, so the plugin installs before the refine runs; the `TODO:` descriptions are prompts for `refine-skills-plugin`, and `repository` and `license` are its to add.
 
@@ -57,7 +57,7 @@ The plugin's name, `{plugin}`, normalized to kebab-case (`Acme Tools` becomes `a
    ```
 
 6. **Hand off.** Invoke `jodysalt:playbook refine-skills-plugin` in the same session – the Skill tool call, never a sub-agent – and state in the same turn the framing "the plugin is `{plugin}`; this is a fresh boilerplate". The interview, the install instructions and the validation are its.
-7. **Report.** Before the hand-off's own report, in the turn that invokes it: each path written; the skills found under `skills/` or `.claude/skills/` and left in place; that `claude --plugin-dir .` tries the plugin in one session; and that `jodysalt:playbook add-skill` writes its first play. Say that everything is uncommitted, suggest `jodysalt:playbook commit`, and say that `refine-skills-plugin`'s report follows.
+7. **Report.** Before the hand-off's own report, in the turn that invokes it: each path written; the skills found under `skills/` or `.claude/skills/` and left in place; that `claude --plugin-dir .` tries the plugin in one session; and that `/jodysalt:add-skill` writes its first play. Say that everything is uncommitted, suggest `/jodysalt:commit`, and say that `refine-skills-plugin`'s report follows.
 
 ## Rules
 

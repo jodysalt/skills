@@ -11,7 +11,7 @@ If given, one or more standard headings matched case-insensitively against the f
 ## Steps
 
 1. **Branch gate.** If the current branch does not match `planning-<YYYY-MM-DD>` followed by anything (a pre-upgrade `planning-2026-10-21` counts), offer to invoke `jodysalt:playbook start-planning-session <description>`, the description being `coding-standards`; on yes pass it and ask nothing else. Continue on the current branch if the user declines. Skip if the gate already ran this conversation.
-2. **Explore before asking.** Read `CLAUDE.md`, `package.json` or the equivalent manifest, every linter and formatter config, `git log --oneline -30`, and source files sampled by `git log --format= --name-only | sort | uniq -c | sort -rn`, most-changed first; recommended answers come from these. Then read `docs/coding-standards.md`. If it doesn't exist, stop and point at `jodysalt:playbook setup-skills`; this skill fills the file in, it never creates it. Read `docs/glossary.md` when it exists, a missing or template-only file counting as an empty glossary, and use each defined term in its defined sense in the standards, never redefining one in passing; a term the glossary lacks is used as the input uses it.
+2. **Explore before asking.** Read `CLAUDE.md`, `package.json` or the equivalent manifest, every linter and formatter config, `git log --oneline -30`, and source files sampled by `git log --format= --name-only | sort | uniq -c | sort -rn`, most-changed first; recommended answers come from these. Then read `docs/coding-standards.md`. If it doesn't exist, stop and point at `/jodysalt:setup-skills`; this skill fills the file in, it never creates it. Read `docs/glossary.md` when it exists, a missing or template-only file counting as an empty glossary, and use each defined term in its defined sense in the standards, never redefining one in passing; a term the glossary lacks is used as the input uses it.
 3. **Report findings before editing anything:**
    - The template's prompt paragraph still present, quoted here so this check reads no other skill: "One `## ` section per standard the review enforces: its rule in a sentence or two, then one idiomatic example from this repo's own code. Leave what a linter or formatter already catches to that tool."
    - A `## ` section missing its rule or its example.
@@ -22,7 +22,7 @@ If given, one or more standard headings matched case-insensitively against the f
    - The files explored in step 2 count as explorable; a question they answer is never asked.
    - Only an answer the user agrees to lands. A run where the user declines every question leaves the file byte for byte unchanged.
    - Edit `docs/coding-standards.md` as answers land, keeping `# Coding standards` and one `## ` section of rule then example per standard.
-5. Stop. Leave the edit uncommitted for review and suggest `jodysalt:playbook commit` (a `docs:` commit).
+5. Stop. Leave the edit uncommitted for review and suggest `/jodysalt:commit` (a `docs:` commit).
 
 ## Rules
 

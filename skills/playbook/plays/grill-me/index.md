@@ -25,7 +25,7 @@ If empty, the plan or design currently in context.
    ```
 
 4. **Finish the tail.** Once the vital few are settled, work through the trivial many. Independent ones with an obvious default may go in a single message as a list of assumptions, each with the answer you'd take, for the user to accept or correct.
-5. **Close** when every decision has an answer you both hold. If the subject is a file, it now holds the answers: summarise what changed in a few lines and leave the edits uncommitted for review, suggesting `jodysalt:playbook commit`. Otherwise end with a decision log – one line per decision, what was decided and why – so the shared understanding outlives the conversation. Either way, the summary or the log names each term defined or redefined in `docs/glossary.md` and, after a redefine, the files under `docs/` still using the old sense.
+5. **Close** when every decision has an answer you both hold. If the subject is a file, it now holds the answers: summarise what changed in a few lines and leave the edits uncommitted for review, suggesting `/jodysalt:commit`. Otherwise end with a decision log – one line per decision, what was decided and why – so the shared understanding outlives the conversation. Either way, the summary or the log names each term defined or redefined in `docs/glossary.md` and, after a redefine, the files under `docs/` still using the old sense.
 
 ## Question
 

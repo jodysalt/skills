@@ -10,9 +10,9 @@ If given, the targets the sandbox must run – phrases like "the e2e tests" or l
 
 ## Steps
 
-1. **Explore before asking.** If `Dockerfile.sandbox` is missing at the repo root, stop and point at `jodysalt:playbook setup-skills`. Otherwise read it and `Dockerfile.sandbox.dockerignore` when present, `CLAUDE.md`, the manifests and lockfiles, the runtime version files (`.nvmrc`, `.node-version`, `.tool-versions`, `.python-version`, an `engines` field), the CI workflows – the strongest signal for setup steps, `services:` and the secrets tests read – any other `Dockerfile*` and `docker-compose*`, the test runner configs (`playwright.config.*` and the like), and the variables test setup reads (`.env.example`, `process.env.X` and its equivalents). Read `docs/glossary.md` when it exists, a missing or template-only file counting as an empty glossary, and use each defined term in its defined sense, never redefining one in passing.
+1. **Explore before asking.** If `Dockerfile.sandbox` is missing at the repo root, stop and point at `/jodysalt:setup-skills`. Otherwise read it and `Dockerfile.sandbox.dockerignore` when present, `CLAUDE.md`, the manifests and lockfiles, the runtime version files (`.nvmrc`, `.node-version`, `.tool-versions`, `.python-version`, an `engines` field), the CI workflows – the strongest signal for setup steps, `services:` and the secrets tests read – any other `Dockerfile*` and `docker-compose*`, the test runner configs (`playwright.config.*` and the like), and the variables test setup reads (`.env.example`, `process.env.X` and its equivalents). Read `docs/glossary.md` when it exists, a missing or template-only file counting as an empty glossary, and use each defined term in its defined sense, never redefining one in passing.
 2. **Report findings before editing anything:**
-   - The placeholder first line still present: `# Placeholder: run /jodysalt:playbook refine-sandbox to tailor this file to the project.`, or any first line starting `# Placeholder: run `
+   - The placeholder first line still present: `# Placeholder: run /jodysalt:refine-sandbox to tailor this file to the project.`, or any first line starting `# Placeholder: run `
    - No runtime, or one that differs from the version the repo declares.
    - Dependencies not installed in the image, not installed from the current lockfile, or a dependency directory not declared by `VOLUME`.
    - A variable the tests read that `LABEL sandbox.env` doesn't name.
@@ -25,7 +25,7 @@ If given, the targets the sandbox must run – phrases like "the e2e tests" or l
    - `Dockerfile.sandbox.dockerignore` may be created or edited to keep host dependency directories and build output out of the build context.
    - Only an answer the user agrees to lands, and the placeholder line goes with the first edit that does; a run where the user declines every question leaves both files byte for byte unchanged.
 4. **Verify.** Skip when the placeholder line is still there: nothing landed. Otherwise invoke `jodysalt:playbook run-in-sandbox` with the cheapest command that proves the image – the runtime's `--version` and a load of one dependency, plus a service's readiness check when one was added. Its build step is the build check: a failed build or smoke run goes back into the interview with its last lines, and the file is not done until both pass. Then offer, never force, a full test run through it.
-5. **Report.** What changed in each file, the smoke result, and the full run's result when one ran. Leave the edits uncommitted and suggest `jodysalt:playbook commit` (a `chore:` commit).
+5. **Report.** What changed in each file, the smoke result, and the full run's result when one ran. Leave the edits uncommitted and suggest `/jodysalt:commit` (a `chore:` commit).
 
 ## Rules
 

@@ -19,7 +19,7 @@ A slug, a `docs/tickets/open/{slug}` directory, or any file inside it, reduced t
    ```
 
    In each hit replace `docs/tickets/open/{slug}/` with `docs/tickets/closed/{slug}/`: any other ticket body and task entries in any ticket's `tasks.md`. Report how many references changed and in which files.
-4. Stop. Leave everything unstaged for review and suggest `jodysalt:playbook commit` (a `docs:` commit). When `{slug}` holds `--`, name the parent – the slug up to its last `--` – and say whether `ls -d docs/tickets/open/{parent}--* 2>/dev/null` now prints nothing, so the user knows the parent can close once its own tasks are done; never close it.
+4. Stop. Leave everything unstaged for review and suggest `/jodysalt:commit` (a `docs:` commit). When `{slug}` holds `--`, name the parent – the slug up to its last `--` – and say whether `ls -d docs/tickets/open/{parent}--* 2>/dev/null` now prints nothing, so the user knows the parent can close once its own tasks are done; never close it.
 
 ## Rules
 

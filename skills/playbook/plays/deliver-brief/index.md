@@ -39,7 +39,7 @@ Each stage is spawned with the Agent tool (`general-purpose`) and the root waits
 ## Steps
 
 1. **Guard.** If `git rev-parse --is-inside-work-tree` fails there is no repository, and step 2 handles it. Otherwise check the ground, and stop at the first failure with its reason, nothing has changed yet:
-   - `git rev-parse --show-toplevel` must equal the first path in `git worktree list`. Otherwise the run was started from inside a worktree: stop and point at `jodysalt:playbook exit-worktree`, because `add-worktree` and `wrap-up-worktree` run from the main checkout.
+   - `git rev-parse --show-toplevel` must equal the first path in `git worktree list`. Otherwise the run was started from inside a worktree: stop and point at `/jodysalt:exit-worktree`, because `add-worktree` and `wrap-up-worktree` run from the main checkout.
    - `git branch --show-current` must print a branch: the base. Otherwise `HEAD` is detached: stop and say so, because `wrap-up-worktree` has nothing to fast-forward into.
    - `git status --porcelain` must be empty. Otherwise stop and point at commit or stash; do neither on the person's behalf. `wrap-up-worktree` refuses a dirty main checkout, so the run would stop later with a branch half landed.
 2. **Scaffold**, on the base in the main checkout. The first case that applies:

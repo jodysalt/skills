@@ -18,11 +18,12 @@ The first word is the play's name, `{play}`; everything after it is `{args}`, th
 
 1. **Find the play.** Look for the directory `plays/{play}/` directly under this skill's base directory. When `{play}` is empty, or no directory of that name sits directly under `plays/`, go to step 3.
 2. **Run it.** Read `plays/{play}/index.md` from this skill's base directory and follow it to the end, with `{args}` as the arguments passed to the play: wherever the play says "the arguments passed to the play", it means `{args}`. A path the play names beside itself resolves from `plays/{play}/`. Stop here.
-3. **List the plays.** List the directories directly under `plays/`, leave out every one whose name starts with `_`, and print the rest one per line as `/jodysalt:playbook {name}`, saying first that `{play}` is not a play when one was named. Run nothing and stop.
+3. **List the plays.** List the directories directly under `plays/`, leave out every one whose name starts with `_`, and print the rest one per line as `/jodysalt:{name}`, the helper that runs each, saying first that `{play}` is not a play when one was named. Run nothing and stop.
 
 ## Rules
 
 - One play per invocation, followed as written: its steps and rules are the play's own, and this skill adds none to them.
+- A play named to the user – a next step, a suggestion, an offer, a hint, a pointer to the play that owns a job – is written as its helper, `/jodysalt:{name} {args}`, the shorter command they type. `jodysalt:playbook {name}` is how a play invokes another with the Skill tool and is never what the user is shown.
 - A `_{name}` play is run when named, like any other: step 2 reads `plays/_{name}/index.md`. The `_` prefix only keeps it out of step 3's listing and out of the description's play index.
 - The listing comes from the directories under `plays/`, never from a list kept in this file or from the description.
 - Never guesses a play from a name that has no directory under `plays/`, and never runs a play to recover from an unknown name.
