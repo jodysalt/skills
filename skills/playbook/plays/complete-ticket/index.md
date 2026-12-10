@@ -17,7 +17,7 @@ A slug, a `docs/tickets/open/{slug}` directory, or any file inside it, reduced t
    - `done`: every criterion is met; go to step 5.
    - A line starting with a `{slug}--{sub}` slice slug: one slice landed on the branch; invoke `complete-ticket-slice` again. There is no slice cap, as `complete-tasks` has no task cap.
    - Anything else is a failure: stop with that report and leave the worktree in place; the next run resumes it.
-5. **Report.** The slices landed this run, the last `complete-ticket-slice` judgement per criterion, met or unmet, every recommendation a slice's draft took because the ticket was silent, with its slice, for a person to overrule, whether step 3 ran a pre-existing backlog, every check left for a person, and a suggestion to run `/jodysalt:wrap-up-worktree` to land the branch.
+5. **Report.** The slices landed this run, the last `complete-ticket-slice` judgement per criterion, met or unmet, every recommendation a slice's draft took because the ticket was silent, with its slice, for a person to overrule, every deviation a worker took from a step that could not be met as written, with its slice, the fix taken and how to reverse it, likewise for a person to overrule, whether step 3 ran a pre-existing backlog, every check left for a person, and a suggestion to run `/jodysalt:wrap-up-worktree` to land the branch.
 
 ## Rules
 

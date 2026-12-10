@@ -42,6 +42,11 @@ Not: a mock, which fakes one screen for a landing page's screenshot; not the des
 The fixed set of tokens, type scale, components and breakpoint `add-landing-page` writes every landing page from; a product changes only its accent and mood.
 Not: a per-page design, or a CSS framework.
 
+## deviation
+
+A fix a `complete-task` worker takes in place of a step that cannot be met as written, only when the person driving the ticket can reverse it once the ticket is done and it is in the spirit of the ticket; recorded as a `deviation:` note on the task's entry, in the commit body and in every report up to `complete-ticket`'s, for a person to overrule.
+Not: a judgment call on a minor ambiguity, or a way past a failing check or a blocker set on purpose.
+
 ## driver
 
 Whoever invoked a skill: a person at the keyboard, or an agent such as a `deliver-brief` stage, the slice drafter `complete-ticket-slice` spawns, or a `complete-tasks` worker. By the vision's *Driver-agnostic* principle a skill serves either the same way, asking the same questions in the same shape, and learns which it has only from the caller's framing.
