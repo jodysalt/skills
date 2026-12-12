@@ -36,6 +36,6 @@ If given, a design name with or without `verdict` after it. The name matches a `
 - Never creates `designs/{name}/`; a missing design stops the run before anything is written.
 - Edits only `{folder}/{name}/`, the design's bullet under the ticket's `# Designs` and, when every design should change with it, `{folder}/design.css`; the rest of the ticket's `index.md`, other designs and source stay untouched.
 - The verdict is the user's decision made in the interview, never a silent edit, and only ever `build` or `reject`.
-- The server (`http-server`) is the only program run beyond `git`; its npm cache download is the only install, and nothing is written into the repo.
+- The `_serve-static-site` play is the only thing run beyond `git`, and nothing is written into the repo by it.
 - Never pushes, never commits.
 - Reads `docs/glossary.md` and never writes it.

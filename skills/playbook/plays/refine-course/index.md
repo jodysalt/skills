@@ -40,6 +40,6 @@ If given, a course slug matching a `docs/courses/{slug}/` folder. If empty, the 
 - Edits only `{folder}/`, the course's row in `docs/courses/index.html` and, when every course should change with it, `docs/courses/course.css` and `course.js`; other courses and source stay untouched.
 - A fact lands only from sources the overview lists; never invents a fact, a figure or a quote, and names a disagreement between sources instead of settling it.
 - No framework, build step, CDN or external asset on a page: a lesson is vanilla HTML, inline SVG or `<canvas>`, and scripts from the folder only.
-- The server (`http-server`) and the `cp` of the lesson template are the only programs run beyond `git`; the server's npm cache download is the only install, and nothing is written into the repo by it.
+- The `_serve-static-site` play and the `cp` of the lesson template are the only things run beyond `git`, and nothing is written into the repo by the play.
 - Never pushes, never commits.
 - Reads `docs/glossary.md` and never writes it.
